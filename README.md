@@ -25,6 +25,48 @@ A clean, mobile-first website and protected admin dashboard for a local **Janase
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart TD
+  Visitor["Public Visitor (Mobile / Desktop)"]
+  Admin["Authorized Admin"]
+
+  subgraph NextApp["Next.js App Router (Vercel)"]
+    PublicPages["Public Pages (/ and /services/[slug])"]
+    StatusCalc["IST Status & Break Engine (src/lib/kendra-status.ts)"]
+    EnquiryAPI["Enquiry API (POST /api/enquiries + Zod)"]
+    AdminAuth["Protected Admin Layout (/admin/*)"]
+    ServerActions["Admin Server Actions (src/app/admin/actions.ts + Zod)"]
+  end
+
+  subgraph Supabase["Supabase"]
+    Auth["Supabase Auth (Email + Password)"]
+    DB["PostgreSQL + RLS (services, site_settings, weekly_hours, enquiries, admin_users)"]
+    Storage["Storage Bucket (service-images)"]
+  end
+
+  WhatsApp["WhatsApp Deep Link (wa.me)"]
+
+  Visitor -->|"Browse services & timings"| PublicPages
+  PublicPages --> StatusCalc
+  PublicPages -->|"Read active services, settings, hours"| DB
+  PublicPages -->|"Load service pictures"| Storage
+  Visitor -->|"Submit enquiry"| EnquiryAPI
+  EnquiryAPI -->|"Insert enquiry (anon RLS)"| DB
+  Visitor -->|"Pre-filled message"| WhatsApp
+
+  Admin -->|"Sign in (/admin/login)"| Auth
+  Admin -->|"Manage services, timings, status, enquiries"| AdminAuth
+  AdminAuth -->|"Verify session & admin_users"| DB
+  AdminAuth -->|"Upload / replace picture"| Storage
+  AdminAuth -->|"Mutate & revalidatePath"| ServerActions
+  ServerActions -->|"Admin-only writes (RLS is_admin)"| DB
+  ServerActions -->|"Cleanup old images"| Storage
+```
+
+---
+
 ## 1. Brand Logo & Theme System
 
 ### Logo Files
