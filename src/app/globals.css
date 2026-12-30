@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F7FBF9;
+  --foreground: #102A33;
+  --brand-primary: #073B4C;
+  --brand-secondary: #0B4F6C;
+  --brand-teal: #008C7A;
+  --brand-green: #35B558;
+  --brand-orange: #F58220;
+  --brand-bg: #F7FBF9;
+  --brand-bg-teal: #E8F5F1;
+  --brand-bg-green: #EAF7EE;
+  --brand-bg-orange: #FFF1E6;
+  --brand-text: #102A33;
+  --brand-muted: #5B6B72;
+  --brand-border: #DCE8E3;
+  --brand-card: #FFFFFF;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-green: var(--brand-green);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-bg: var(--brand-bg);
+  --color-brand-bg-teal: var(--brand-bg-teal);
+  --color-brand-bg-green: var(--brand-bg-green);
+  --color-brand-bg-orange: var(--brand-bg-orange);
+  --color-brand-text: var(--brand-text);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-border: var(--brand-border);
+  --color-brand-card: var(--brand-card);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--brand-bg);
+  color: var(--brand-text);
+  font-family: var(--font-sans);
 }
