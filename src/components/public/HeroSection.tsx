@@ -48,11 +48,11 @@ export function HeroSection({
       {/* Soft gradient scrim for strong text contrast on the left while keeping the right/center animation clear */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white/90 via-[#F7FBF9]/70 to-[#F7FBF9]/85 lg:bg-gradient-to-r lg:from-white/95 lg:via-[#F7FBF9]/80 lg:to-transparent"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white/85 via-[#F7FBF9]/55 to-[#F7FBF9]/80 lg:bg-gradient-to-r lg:from-white/95 lg:via-white/60 lg:to-transparent"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-32">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div className="lg:col-span-7 space-y-5 sm:space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full bg-[#E8F5F1]/95 border border-[#008C7A]/25 px-3 py-1 text-xs font-semibold text-[#073B4C] max-w-full">
               <Sparkles className="h-3.5 w-3.5 text-[#008C7A] shrink-0" aria-hidden="true" />

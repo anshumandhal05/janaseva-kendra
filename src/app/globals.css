@@ -46,3 +46,192 @@ body {
   color: var(--brand-text);
   font-family: var(--font-sans);
 }
+
+/* Hero Background Human Animation */
+.jk-anim-scene {
+  animation: jkSceneFade 9.5s ease-in-out infinite;
+}
+.customer-person {
+  transform-origin: 420px 330px;
+  animation: jkCustomerWalk 9.5s ease-in-out infinite;
+}
+.jk-leg-left {
+  transform-origin: 408px 342px;
+  animation: jkLegLeft 9.5s ease-in-out infinite;
+}
+.jk-leg-right {
+  transform-origin: 428px 342px;
+  animation: jkLegRight 9.5s ease-in-out infinite;
+}
+.jk-cust-arm-back {
+  transform-origin: 416px 262px;
+  animation: jkCustArmBack 9.5s ease-in-out infinite;
+}
+.jk-cust-arm-front {
+  transform-origin: 426px 262px;
+  animation: jkCustArmFront 9.5s ease-in-out infinite;
+}
+.jk-cust-head {
+  transform-origin: 420px 232px;
+  animation: jkCustHead 9.5s ease-in-out infinite;
+}
+.staff-person {
+  transform-origin: 735px 300px;
+}
+.jk-staff-head {
+  transform-origin: 735px 218px;
+  animation: jkStaffHead 9.5s ease-in-out infinite;
+}
+.jk-staff-arm {
+  transform-origin: 720px 252px;
+  animation: jkStaffArm 9.5s ease-in-out infinite;
+}
+.document {
+  transform-origin: 530px 280px;
+  animation: jkDocHandover 9.5s ease-in-out infinite;
+}
+.document-return {
+  transform-origin: 600px 298px;
+  animation: jkDocReturn 9.5s ease-in-out infinite;
+}
+.jk-scan-line {
+  animation: jkScanLine 9.5s ease-in-out infinite;
+}
+.jk-progress-fill {
+  transform-origin: 626px 258px;
+  animation: jkProgressFill 9.5s ease-in-out infinite;
+}
+.checkmark {
+  transform-origin: 668px 248px;
+  animation: jkCheckPop 9.5s ease-in-out infinite;
+}
+.sparkles {
+  transform-origin: 668px 248px;
+  animation: jkSparkles 9.5s ease-in-out infinite;
+}
+
+@keyframes jkSceneFade {
+  0%, 88% { opacity: 1; }
+  95% { opacity: 0.15; }
+  100% { opacity: 1; }
+}
+@keyframes jkCustomerWalk {
+  0% { transform: translateX(-145px) translateY(0); }
+  12% { transform: translateX(-72px) translateY(-2px); }
+  24%, 71% { transform: translateX(0px) translateY(0); }
+  77% { transform: translateX(0px) translateY(-4px); }
+  83%, 100% { transform: translateX(0px) translateY(0); }
+}
+@keyframes jkLegLeft {
+  0%, 24%, 100% { transform: rotate(0deg); }
+  6% { transform: rotate(18deg); }
+  12% { transform: rotate(-14deg); }
+  18% { transform: rotate(14deg); }
+}
+@keyframes jkLegRight {
+  0%, 24%, 100% { transform: rotate(0deg); }
+  6% { transform: rotate(-18deg); }
+  12% { transform: rotate(14deg); }
+  18% { transform: rotate(-14deg); }
+}
+@keyframes jkCustArmBack {
+  0%, 24%, 100% { transform: rotate(0deg); }
+  6% { transform: rotate(-15deg); }
+  12% { transform: rotate(12deg); }
+  18% { transform: rotate(-10deg); }
+}
+@keyframes jkCustArmFront {
+  0% { transform: rotate(-8deg); }
+  12% { transform: rotate(6deg); }
+  24%, 38% { transform: rotate(-28deg); }
+  44%, 100% { transform: rotate(0deg); }
+}
+@keyframes jkCustHead {
+  0%, 70%, 88%, 100% { transform: rotate(0deg); }
+  76% { transform: rotate(-4deg); }
+  82% { transform: rotate(3deg); }
+}
+@keyframes jkStaffHead {
+  0%, 38%, 74%, 100% { transform: rotate(0deg); }
+  44%, 56% { transform: rotate(-5deg); }
+  64%, 70% { transform: rotate(4deg); }
+}
+@keyframes jkStaffArm {
+  0%, 24% { transform: rotate(0deg); }
+  12% { transform: rotate(-6deg); }
+  30%, 40% { transform: rotate(16deg); }
+  46%, 58% { transform: rotate(-4deg); }
+  62%, 70% { transform: rotate(14deg); }
+  76%, 100% { transform: rotate(0deg); }
+}
+@keyframes jkDocHandover {
+  0% { opacity: 1; transform: translate(-145px, -8px) rotate(-6deg); }
+  12% { opacity: 1; transform: translate(-72px, -10px) rotate(-4deg); }
+  24% { opacity: 1; transform: translate(0px, -8px) rotate(0deg); }
+  36%, 58% { opacity: 1; transform: translate(86px, 24px) rotate(2deg); }
+  62%, 100% { opacity: 0; transform: translate(86px, 24px); }
+}
+@keyframes jkDocReturn {
+  0%, 59% { opacity: 0; transform: translate(40px, 0px); }
+  64%, 72% { opacity: 1; transform: translate(-38px, 0px); }
+  76%, 100% { opacity: 1; transform: translate(-52px, -2px); }
+}
+@keyframes jkScanLine {
+  0%, 38% { opacity: 0; transform: translateY(0px); }
+  42% { opacity: 0.9; transform: translateY(0px); }
+  50% { opacity: 0.9; transform: translateY(30px); }
+  56% { opacity: 0.9; transform: translateY(6px); }
+  60%, 100% { opacity: 0; transform: translateY(0px); }
+}
+@keyframes jkProgressFill {
+  0%, 38% { opacity: 0; transform: scaleX(0.05); }
+  42% { opacity: 1; transform: scaleX(0.25); }
+  54% { opacity: 1; transform: scaleX(1); }
+  60%, 100% { opacity: 0; transform: scaleX(1); }
+}
+@keyframes jkCheckPop {
+  0%, 57% { opacity: 0; transform: scale(0.4); }
+  64%, 88% { opacity: 1; transform: scale(1); }
+  95%, 100% { opacity: 0; transform: scale(0.8); }
+}
+@keyframes jkSparkles {
+  0%, 59% { opacity: 0; transform: scale(0.6); }
+  66%, 80% { opacity: 0.9; transform: scale(1); }
+  88%, 100% { opacity: 0; transform: scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jk-anim-scene,
+  .customer-person,
+  .jk-leg-left,
+  .jk-leg-right,
+  .jk-cust-arm-back,
+  .jk-cust-arm-front,
+  .jk-cust-head,
+  .jk-staff-head,
+  .jk-staff-arm,
+  .document,
+  .document-return,
+  .jk-scan-line,
+  .jk-progress-fill,
+  .checkmark,
+  .sparkles {
+    animation: none !important;
+    transform: none !important;
+  }
+  .document {
+    opacity: 0 !important;
+  }
+  .document-return {
+    opacity: 1 !important;
+    transform: translate(-45px, 0px) !important;
+  }
+  .checkmark {
+    opacity: 1 !important;
+  }
+  .jk-scan-line,
+  .jk-progress-fill,
+  .sparkles {
+    opacity: 0 !important;
+  }
+}
