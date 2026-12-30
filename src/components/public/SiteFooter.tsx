@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { getCopy } from "@/lib/i18n";
+import { getCopy, getLocalizedSettings } from "@/lib/i18n";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import type { SiteSettings } from "@/types/database";
 
 interface SiteFooterProps {
@@ -8,7 +11,9 @@ interface SiteFooterProps {
 }
 
 export function SiteFooter({ settings }: SiteFooterProps) {
-  const copy = getCopy();
+  const { locale } = useLanguage();
+  const copy = getCopy(locale);
+  const localized = getLocalizedSettings(settings, locale);
 
   return (
     <footer className="bg-[#073B4C] text-[#DCE8E3] pb-24 sm:pb-10">
@@ -29,7 +34,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
                 {settings.kendra_name}
               </p>
               <p className="text-xs text-[#E8F5F1]/80 mt-0.5 truncate">
-                {settings.place}
+                {copy.brandSubtitle} • {localized.place}
               </p>
             </div>
           </div>

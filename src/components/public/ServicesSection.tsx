@@ -1,11 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Check, Clock, FileText, MessageCircle, Search } from "lucide-react";
-import { formatINR } from "@/lib/kendra-status";
-import { getCopy } from "@/lib/i18n";
-import { ServiceImage } from "@/components/ui/ServiceImage";
+import { FileText, Search } from "lucide-react";
+import { getCopy, getLocalizedService } from "@/lib/i18n";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import type { Service } from "@/types/database";
+import { ServiceCard } from "./ServiceCard";
 import { ServiceDetailModal } from "./ServiceDetailModal";
 
 interface ServicesSectionProps {
@@ -17,29 +17,46 @@ export function ServicesSection({
   services,
   onSelectServiceForEnquiry,
 }: ServicesSectionProps) {
-  const copy = getCopy();
+  const { locale } = useLanguage();
+  const copy = getCopy(locale);
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [activeService, setActiveService] = useState<Service | null>(null);
 
+  const localizedServices = useMemo(
+    () =>
+      services.map((s) => ({
+        raw: s,
+        loc: getLocalizedService(s, locale),
+      })),
+    [services, locale]
+  );
+
   const categories = useMemo(() => {
-    const unique = Array.from(new Set(services.map((s) => s.category)));
+    const unique = Array.from(
+      new Set(localizedServices.map((item) => item.loc.category))
+    );
     return ["All", ...unique];
-  }, [services]);
+  }, [localizedServices]);
+
+  const activeCategory = categories.includes(selectedCategory)
+    ? selectedCategory
+    : "All";
 
   const filteredServices = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return services.filter((service) => {
+    return localizedServices.filter(({ raw, loc }) => {
       const matchesCategory =
-        selectedCategory === "All" || service.category === selectedCategory;
+        activeCategory === "All" || loc.category === activeCategory;
       const matchesQuery =
         !q ||
-        service.name.toLowerCase().includes(q) ||
-        service.short_description.toLowerCase().includes(q) ||
-        service.category.toLowerCase().includes(q);
+        loc.name.toLowerCase().includes(q) ||
+        loc.short_description.toLowerCase().includes(q) ||
+        loc.category.toLowerCase().includes(q) ||
+        raw.name.toLowerCase().includes(q);
       return matchesCategory && matchesQuery;
     });
-  }, [services, search, selectedCategory]);
+  }, [localizedServices, search, activeCategory]);
 
   const scrollToEnquiry = (service: Service) => {
     setActiveService(null);
@@ -57,7 +74,7 @@ export function ServicesSection({
           <h2 className="text-2xl sm:text-3xl font-bold text-[#073B4C]">
             {copy.services.title}
           </h2>
-          <p className="text-sm sm:text-base text-[#5B6B72]">
+          <p className="text-sm sm:text-base text-[#5B6B72] leading-relaxed">
             {copy.services.subtitle}
           </p>
         </div>
@@ -73,18 +90,18 @@ export function ServicesSection({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={copy.services.searchPlaceholder}
-              aria-label="Search services"
+              aria-label={copy.services.searchPlaceholder}
               className="w-full rounded-xl border border-[#DCE8E3] bg-white pl-10 pr-4 min-h-[44px] text-base sm:text-sm text-[#102A33] placeholder:text-[#5B6B72]/70 focus:border-[#008C7A] focus:outline-none focus:ring-2 focus:ring-[#008C7A]/20"
             />
           </div>
 
           <div
             role="tablist"
-            aria-label="Filter services by category"
+            aria-label={copy.services.allCategories}
             className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap -mx-4 px-4 sm:mx-0 sm:px-0"
           >
             {categories.map((category) => {
-              const isSelected = selectedCategory === category;
+              const isSelected = activeCategory === category;
               return (
                 <button
                   key={category}
@@ -126,83 +143,20 @@ export function ServicesSection({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            {filteredServices.map((service) => (
-              <article
-                key={service.id}
-                className="group flex flex-col justify-between rounded-2xl border border-[#DCE8E3] bg-white overflow-hidden shadow-xs hover:shadow-md hover:border-[#008C7A]/50 transition-all"
-              >
-                <div>
-                  <div className="relative">
-                    <ServiceImage
-                      imageUrl={service.image_url}
-                      imageAlt={service.image_alt}
-                      serviceName={service.name}
-                      iconName={service.icon}
-                    />
-                    <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5 flex-wrap justify-end">
-                      {service.is_featured && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF1E6]/95 border border-[#F58220]/40 px-2.5 py-0.5 text-[11px] font-semibold text-[#9A3412] shadow-xs">
-                          <Check className="h-3 w-3 text-[#F58220]" aria-hidden="true" />
-                          Popular
-                        </span>
-                      )}
-                      <span className="inline-block rounded-full bg-white/95 border border-[#DCE8E3] px-2.5 py-0.5 text-[11px] font-semibold text-[#073B4C] shadow-xs">
-                        {service.category}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-4 sm:p-5 pb-0">
-                    <h3 className="text-base sm:text-lg font-bold text-[#073B4C] leading-snug">
-                      {service.name}
-                    </h3>
-                    <p className="text-sm text-[#5B6B72] mt-1.5 leading-relaxed line-clamp-2">
-                      {service.short_description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-4 sm:p-5 pt-4 mt-4 border-t border-[#DCE8E3]/70 space-y-3">
-                  <div className="flex flex-col min-[340px]:flex-row min-[340px]:items-baseline justify-between gap-1.5">
-                    <div>
-                      <span className="text-lg font-bold text-[#073B4C]">
-                        {formatINR(service.price)}
-                      </span>
-                      {service.price_note && (
-                        <span className="block text-[11px] text-[#5B6B72] leading-tight mt-0.5">
-                          {service.price_note}
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-1 text-xs font-medium text-[#5B6B72] shrink-0">
-                      <Clock className="h-3.5 w-3.5 text-[#008C7A] shrink-0" aria-hidden="true" />
-                      <span>{service.processing_time}</span>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 min-[360px]:grid-cols-5 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setActiveService(service)}
-                      className="min-[360px]:col-span-3 inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#008C7A] bg-[#E8F5F1]/60 px-3 min-h-[44px] text-xs sm:text-sm font-semibold text-[#073B4C] hover:bg-[#073B4C] hover:text-white hover:border-[#073B4C] transition-colors focus:outline-none focus:ring-2 focus:ring-[#008C7A]"
-                    >
-                      <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span>
-                        {copy.services.viewDocuments} ({service.required_documents.length})
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => scrollToEnquiry(service)}
-                      className="min-[360px]:col-span-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#F7FBF9] hover:bg-[#008C7A] hover:text-white border border-[#DCE8E3] px-3 min-h-[44px] text-xs sm:text-sm font-semibold text-[#073B4C] transition-colors focus:outline-none focus:ring-2 focus:ring-[#008C7A]"
-                    >
-                      <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span>Enquire</span>
-                    </button>
-                  </div>
-                </div>
-              </article>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
+            {filteredServices.map(({ raw, loc }) => (
+              <ServiceCard
+                key={raw.id}
+                rawService={raw}
+                localizedService={loc}
+                labels={{
+                  popular: copy.services.popular,
+                  viewDocuments: copy.services.viewDocuments,
+                  enquire: copy.services.enquire,
+                }}
+                onViewDocuments={setActiveService}
+                onEnquire={scrollToEnquiry}
+              />
             ))}
           </div>
         )}

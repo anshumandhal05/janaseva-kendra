@@ -1,10 +1,14 @@
+"use client";
+
 import { CheckSquare, FileUp, FolderCheck, SearchCheck } from "lucide-react";
 import { getCopy } from "@/lib/i18n";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 
 const STEP_ICONS = [SearchCheck, FolderCheck, FileUp, CheckSquare];
 
 export function HowItWorksSection() {
-  const copy = getCopy();
+  const { locale } = useLanguage();
+  const copy = getCopy(locale);
 
   return (
     <section id="how-it-works" className="py-12 sm:py-16 bg-white border-y border-[#DCE8E3]">
@@ -13,7 +17,7 @@ export function HowItWorksSection() {
           <h2 className="text-2xl sm:text-3xl font-bold text-[#073B4C]">
             {copy.howItWorks.title}
           </h2>
-          <p className="text-sm sm:text-base text-[#5B6B72]">
+          <p className="text-sm sm:text-base text-[#5B6B72] leading-relaxed">
             {copy.howItWorks.subtitle}
           </p>
         </div>
@@ -31,7 +35,7 @@ export function HowItWorksSection() {
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="text-xs font-bold uppercase tracking-wider text-[#008C7A] bg-[#E8F5F1] border border-[#008C7A]/25 rounded-full px-2.5 py-0.5">
-                    Step {index + 1}
+                    {copy.howItWorks.stepLabel} {index + 1}
                   </span>
                 </div>
                 <h3 className="text-base font-bold text-[#073B4C]">{step.title}</h3>

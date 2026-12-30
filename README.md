@@ -92,7 +92,8 @@ Defined in `src/app/globals.css` (`:root` and `@theme inline`):
    1. `supabase/migrations/001_initial_schema.sql` (creates tables, RLS policies, and triggers)
    2. `supabase/migrations/002_service_images.sql` (adds `image_url`, `image_path`, `image_alt` to `services`, creates the public `service-images` Storage bucket, and configures admin-only upload/update/delete policies)
    3. `supabase/migrations/003_status_modes_and_breaks.sql` (adds status override expiry/scope columns to `site_settings` and break-time columns to `weekly_hours`)
-   4. `supabase/seed.sql` (inserts placeholder kendra settings, 7-day weekly hours, and 12 sample services)
+   4. `supabase/migrations/004_translations.sql` (adds `translations` and `translation_status` JSONB columns for automatic Odia/Hindi caching)
+   5. `supabase/seed.sql` (inserts placeholder kendra settings, 7-day weekly hours, and 12 sample services)
 3. **Storage Bucket (`service-images`)**:
    - Created automatically by `002_service_images.sql` with a 5 MB file limit and allowed MIME types (`image/jpeg`, `image/png`, `image/webp`).
    - Public visitors can view images (`SELECT`), while only authenticated users listed in `public.admin_users` can upload, replace, or delete images. No manual bucket creation is required unless your SQL Editor role lacks `storage` permissions.
@@ -166,7 +167,20 @@ Defined in `src/app/globals.css` (`:root` and `@theme inline`):
 
 ---
 
-## 7. Testing Checklist
+## 7. Hero Background Animation & Multi-Language (EN / ଓଡ଼ିଆ / हिन्दी)
+
+- **Hero Background Animation (`src/components/landing/BackgroundHumanAnimation.tsx`):**
+  - Inline SVG + CSS keyframes (`pointer-events-none`, `aria-hidden="true"`) placed as an absolute background layer behind `HeroSection.tsx`.
+  - Depicts a seated staff member at a computer, a customer walking in with a document, handover, checking/scan progress, green checkmark, and natural document return with **no hand gestures** and **no caption bubbles**.
+  - Respects `prefers-reduced-motion: reduce` by showing a clean static final frame.
+- **Languages (`EN`, `ଓଡ଼ିଆ`, `हिन्दी`):**
+  - Public switcher in the header persists selection in `localStorage` and `jk_lang` cookie, updating `<html lang="en|or|hi">`.
+  - Fixed UI text is stored in `src/lib/i18n.ts`.
+  - **Automatic Admin Translation:** When an admin creates or updates a service or site settings, `src/lib/translate.ts` translates the content on the server into Odia (`or`) and Hindi (`hi`) using `GOOGLE_TRANSLATE_API_KEY` (or `AZURE_TRANSLATOR_KEY` + `AZURE_TRANSLATOR_REGION`) while protecting terms like `Aadhaar`, `PAN`, `Voter ID`, `Janaseva Kendra`, `Anshuman Communication`, `WhatsApp`, and `Odisha`. Translations are cached in Supabase (`translations` / `translation_status`), and admins can click **Retry OR/HI** if an API call fails.
+
+---
+
+## 8. Testing Checklist
 
 - [ ] **Fresh Login & Logout Choice:** Sign in at `/admin/login` and verify the status modal appears once (and does not reappear on refresh). Click **Sign Out** and verify **Return to regular timing**, **Force close**, and **Cancel** work as expected.
 - [ ] **Break Time:** Enable a break for today's weekday in **Admin → Settings & Timings** (verify invalid break times show validation errors). Confirm the public weekly hours list shows the break and during break hours the header/timing card show **On Break**.

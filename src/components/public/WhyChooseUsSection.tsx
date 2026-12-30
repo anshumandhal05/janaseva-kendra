@@ -1,10 +1,14 @@
-import { BellRing, FileCheck, IndianRupee, ShieldCheck } from "lucide-react";
-import { getCopy } from "@/lib/i18n";
+"use client";
 
-const REASON_ICONS = [FileCheck, IndianRupee, ShieldCheck, BellRing];
+import { FileCheck, IndianRupee, MessageCircle, ShieldCheck } from "lucide-react";
+import { getCopy } from "@/lib/i18n";
+import { useLanguage } from "@/components/providers/LanguageProvider";
+
+const REASON_ICONS = [FileCheck, IndianRupee, ShieldCheck, MessageCircle];
 
 export function WhyChooseUsSection() {
-  const copy = getCopy();
+  const { locale } = useLanguage();
+  const copy = getCopy(locale);
 
   return (
     <section className="py-12 sm:py-16 bg-[#F7FBF9]">
@@ -13,7 +17,7 @@ export function WhyChooseUsSection() {
           <h2 className="text-2xl sm:text-3xl font-bold text-[#073B4C]">
             {copy.whyChooseUs.title}
           </h2>
-          <p className="text-sm sm:text-base text-[#5B6B72]">
+          <p className="text-sm sm:text-base text-[#5B6B72] leading-relaxed">
             {copy.whyChooseUs.subtitle}
           </p>
         </div>

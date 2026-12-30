@@ -24,6 +24,8 @@ function normalizeService(row: Service): Service {
     image_url: row.image_url ?? null,
     image_path: row.image_path ?? null,
     image_alt: row.image_alt ?? null,
+    translations: row.translations ?? {},
+    translation_status: row.translation_status ?? {},
     required_documents: normalizeDocuments(row.required_documents),
   };
 }
@@ -37,6 +39,8 @@ function normalizeSettings(row: SiteSettings | null): SiteSettings | null {
     status_override_scope: row.status_override_scope ?? "indefinite",
     status_updated_at: row.status_updated_at ?? null,
     status_updated_by: row.status_updated_by ?? null,
+    translations: row.translations ?? {},
+    translation_status: row.translation_status ?? {},
   };
 }
 

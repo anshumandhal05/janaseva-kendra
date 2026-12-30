@@ -11,7 +11,8 @@ import {
   X,
 } from "lucide-react";
 import { formatINR } from "@/lib/kendra-status";
-import { getCopy } from "@/lib/i18n";
+import { getCopy, getLocalizedService } from "@/lib/i18n";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import { ServiceImage } from "@/components/ui/ServiceImage";
 import type { Service } from "@/types/database";
 
@@ -26,7 +27,8 @@ export function ServiceDetailModal({
   onClose,
   onEnquire,
 }: ServiceDetailModalProps) {
-  const copy = getCopy();
+  const { locale } = useLanguage();
+  const copy = getCopy(locale);
 
   useEffect(() => {
     if (!service) return;
@@ -38,6 +40,8 @@ export function ServiceDetailModal({
   }, [service, onClose]);
 
   if (!service) return null;
+
+  const loc = getLocalizedService(service, locale);
 
   return (
     <div
@@ -54,13 +58,13 @@ export function ServiceDetailModal({
         <div className="bg-white border-b border-[#DCE8E3] px-4 sm:px-6 py-4 flex items-start justify-between gap-3 shrink-0">
           <div className="min-w-0">
             <span className="inline-block rounded-full bg-[#E8F5F1] px-2.5 py-0.5 text-xs font-semibold text-[#073B4C] mb-1">
-              {service.category}
+              {loc.category}
             </span>
             <h3
               id="service-modal-title"
               className="text-base sm:text-xl font-bold text-[#073B4C] leading-snug"
             >
-              {service.name}
+              {loc.name}
             </h3>
           </div>
           <button
@@ -77,15 +81,15 @@ export function ServiceDetailModal({
           <div className="rounded-xl overflow-hidden border border-[#DCE8E3]">
             <ServiceImage
               imageUrl={service.image_url}
-              imageAlt={service.image_alt}
-              serviceName={service.name}
+              imageAlt={loc.image_alt}
+              serviceName={loc.name}
               iconName={service.icon}
               priority
             />
           </div>
 
           <p className="text-sm sm:text-base text-[#102A33] leading-relaxed">
-            {service.full_description}
+            {loc.full_description}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
@@ -96,8 +100,8 @@ export function ServiceDetailModal({
               <p className="text-2xl font-bold text-[#073B4C] mt-1">
                 {formatINR(service.price)}
               </p>
-              {service.price_note && (
-                <p className="text-xs text-[#5B6B72] mt-1">{service.price_note}</p>
+              {loc.price_note && (
+                <p className="text-xs text-[#5B6B72] mt-1">{loc.price_note}</p>
               )}
             </div>
             <div className="rounded-xl bg-[#F7FBF9] border border-[#DCE8E3] p-4">
@@ -106,7 +110,7 @@ export function ServiceDetailModal({
               </p>
               <div className="flex items-center gap-2 mt-1.5 text-[#073B4C] font-semibold text-sm sm:text-base">
                 <Clock className="h-4 w-4 text-[#008C7A] shrink-0" aria-hidden="true" />
-                <span>{service.processing_time}</span>
+                <span>{loc.processing_time}</span>
               </div>
             </div>
           </div>
@@ -116,10 +120,10 @@ export function ServiceDetailModal({
               {copy.services.requiredDocuments}
             </h4>
             <ul className="space-y-2">
-              {service.required_documents.map((doc, idx) => (
+              {loc.required_documents.map((doc, idx) => (
                 <li
                   key={`${doc}-${idx}`}
-                  className="flex items-start gap-2.5 text-sm text-[#102A33] bg-[#F7FBF9] rounded-xl px-3.5 py-2.5 border border-[#DCE8E3]"
+                  className="flex items-start gap-2.5 text-sm text-[#102A33] bg-[#F7FBF9] rounded-xl px-3.5 py-2.5 border border-[#DCE8E3] leading-relaxed"
                 >
                   <CheckCircle2
                     className="h-4 w-4 text-[#35B558] shrink-0 mt-0.5"
@@ -131,7 +135,7 @@ export function ServiceDetailModal({
             </ul>
           </div>
 
-          {service.important_notes && (
+          {loc.important_notes && (
             <div className="rounded-xl bg-[#FFF1E6] border border-[#F58220]/35 p-4 flex items-start gap-3">
               <Info className="h-5 w-5 text-[#F58220] shrink-0 mt-0.5" aria-hidden="true" />
               <div>
@@ -139,7 +143,7 @@ export function ServiceDetailModal({
                   {copy.services.importantNotes}
                 </p>
                 <p className="text-sm text-[#102A33] mt-1 leading-relaxed">
-                  {service.important_notes}
+                  {loc.important_notes}
                 </p>
               </div>
             </div>
@@ -151,7 +155,7 @@ export function ServiceDetailModal({
             href={`/services/${service.slug}`}
             className="inline-flex items-center justify-center sm:justify-start gap-1.5 min-h-[44px] text-sm font-semibold text-[#0B4F6C] hover:text-[#073B4C]"
           >
-            <span>Open full service page</span>
+            <span>{copy.services.openFullPage}</span>
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
           </Link>
           <button

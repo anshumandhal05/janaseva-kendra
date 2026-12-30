@@ -1,16 +1,81 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { computeKendraStatus } from "@/lib/kendra-status";
+import { computeKendraStatus, formatTime12Hour } from "@/lib/kendra-status";
+import { getCopy, getLocalizedSettings } from "@/lib/i18n";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import type { SiteSettings, WeeklyHour } from "@/types/database";
 
 interface LiveStatusBadgeProps {
-  settings: Pick<
-    SiteSettings,
-    "status_override" | "status_override_until" | "status_override_scope" | "closed_reason"
-  >;
+  settings: SiteSettings;
   weeklyHours: WeeklyHour[];
   showReason?: boolean;
+}
+
+export function useLocalizedKendraStatus(
+  settings: SiteSettings,
+  weeklyHours: WeeklyHour[]
+) {
+  const { locale } = useLanguage();
+  const copy = getCopy(locale);
+  const localizedSettings = getLocalizedSettings(settings, locale);
+  const status = computeKendraStatus(localizedSettings, weeklyHours);
+
+  const label =
+    status.state === "open"
+      ? copy.status.openNow
+      : status.state === "break"
+        ? copy.status.onBreak
+        : copy.status.closed;
+
+  const todayHour = weeklyHours.find((h) => h.day_of_week === status.istDayIndex);
+  const dayLabel = todayHour
+    ? copy.status.weekdays[todayHour.day_name] || todayHour.day_name
+    : "";
+
+  const todayTimingText = todayHour
+    ? todayHour.is_holiday
+      ? `${dayLabel}: ${copy.status.weeklyHoliday}`
+      : `${dayLabel}: ${formatTime12Hour(todayHour.open_time)} – ${formatTime12Hour(todayHour.close_time)}`
+    : copy.status.timingsNotConfigured;
+
+  const todayBreakText =
+    todayHour && !todayHour.is_holiday && todayHour.break_enabled
+      ? `${todayHour.break_label || "Break"} ${formatTime12Hour(todayHour.break_start)} – ${formatTime12Hour(todayHour.break_end)}`
+      : null;
+
+  let reason = status.reason;
+  if (locale !== "en") {
+    if (status.effectiveMode === "force_closed") {
+      reason =
+        localizedSettings.closed_reason?.trim() ||
+        (status.overrideUntilFormatted
+          ? `${copy.status.closedUntil} ${status.overrideUntilFormatted}`
+          : copy.status.closed);
+    } else if (status.effectiveMode === "force_open") {
+      reason = status.overrideUntilFormatted
+        ? `${copy.status.openUntil} ${status.overrideUntilFormatted}`
+        : copy.status.forceOpenHint;
+    } else if (status.state === "break" && todayHour) {
+      reason = `${copy.status.reopens} ${formatTime12Hour(todayHour.break_end)}`;
+    } else if (status.state === "open" && todayHour) {
+      reason = `${copy.status.closes} ${formatTime12Hour(todayHour.close_time)}`;
+    } else if (todayHour?.is_holiday) {
+      reason = copy.status.weeklyHoliday;
+    } else if (status.reason.includes("today") && todayHour) {
+      reason = `${copy.status.opens} ${formatTime12Hour(todayHour.open_time)} ${copy.status.today}`;
+    } else {
+      reason = `${copy.status.opens} ${copy.status.nextWorkingDay}`;
+    }
+  }
+
+  return {
+    ...status,
+    label,
+    reason,
+    todayTimingText,
+    todayBreakText,
+  };
 }
 
 export function LiveStatusBadge({
@@ -28,7 +93,7 @@ export function LiveStatusBadge({
   }, []);
 
   void tick;
-  const status = computeKendraStatus(settings, weeklyHours);
+  const status = useLocalizedKendraStatus(settings, weeklyHours);
 
   const badgeStyle =
     status.state === "open"

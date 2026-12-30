@@ -1,7 +1,11 @@
+"use client";
+
 import { CalendarClock } from "lucide-react";
-import { computeKendraStatus, formatTime12Hour } from "@/lib/kendra-status";
+import { formatTime12Hour } from "@/lib/kendra-status";
 import { getCopy } from "@/lib/i18n";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import type { SiteSettings, WeeklyHour } from "@/types/database";
+import { useLocalizedKendraStatus } from "./LiveStatusBadge";
 
 interface OpeningHoursSectionProps {
   settings: SiteSettings;
@@ -12,8 +16,9 @@ export function OpeningHoursSection({
   settings,
   weeklyHours,
 }: OpeningHoursSectionProps) {
-  const copy = getCopy();
-  const status = computeKendraStatus(settings, weeklyHours);
+  const { locale } = useLanguage();
+  const copy = getCopy(locale);
+  const status = useLocalizedKendraStatus(settings, weeklyHours);
 
   const orderedHours = [...weeklyHours].sort((a, b) => {
     const orderA = a.day_of_week === 0 ? 7 : a.day_of_week;
@@ -33,12 +38,12 @@ export function OpeningHoursSection({
             <h2 className="text-2xl sm:text-3xl font-bold text-[#073B4C]">
               {copy.hours.title}
             </h2>
-            <p className="text-sm sm:text-base text-[#5B6B72]">
+            <p className="text-sm sm:text-base text-[#5B6B72] leading-relaxed">
               {copy.hours.subtitle}
             </p>
             {status.effectiveMode !== "auto" && (
               <div className="rounded-xl bg-[#FFF1E6] border border-[#F58220]/35 p-4 text-sm text-[#102A33]">
-                <strong className="text-[#9A3412]">Current Override:</strong>{" "}
+                <strong className="text-[#9A3412]">{copy.status.currentOverride}</strong>{" "}
                 {status.reason}
               </div>
             )}
@@ -49,6 +54,8 @@ export function OpeningHoursSection({
               <ul className="divide-y divide-[#DCE8E3]">
                 {orderedHours.map((day) => {
                   const isToday = day.day_of_week === status.istDayIndex;
+                  const localizedDay =
+                    copy.status.weekdays[day.day_name] || day.day_name;
                   return (
                     <li
                       key={day.day_of_week}
@@ -57,7 +64,7 @@ export function OpeningHoursSection({
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
-                        <span className="text-[#073B4C]">{day.day_name}</span>
+                        <span className="text-[#073B4C]">{localizedDay}</span>
                         {isToday && (
                           <span className="rounded-full bg-[#35B558] text-white px-2.5 py-0.5 text-[11px] font-semibold">
                             {copy.hours.todayBadge}

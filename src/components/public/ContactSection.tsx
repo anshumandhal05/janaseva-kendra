@@ -1,6 +1,9 @@
+"use client";
+
 import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/kendra-status";
-import { getCopy } from "@/lib/i18n";
+import { getCopy, getLocalizedSettings } from "@/lib/i18n";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import type { SiteSettings } from "@/types/database";
 
 interface ContactSectionProps {
@@ -8,10 +11,13 @@ interface ContactSectionProps {
 }
 
 export function ContactSection({ settings }: ContactSectionProps) {
-  const copy = getCopy();
+  const { locale } = useLanguage();
+  const copy = getCopy(locale);
+  const localized = getLocalizedSettings(settings, locale);
+
   const whatsappUrl = buildWhatsAppUrl(
     settings.whatsapp_number,
-    `Hello ${settings.kendra_name}, I would like to connect.`
+    `${copy.enquiry.whatsappPrefix} ${settings.kendra_name}`
   );
 
   return (
@@ -21,7 +27,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
           <h2 className="text-2xl sm:text-3xl font-bold text-[#073B4C]">
             {copy.contact.title}
           </h2>
-          <p className="text-sm sm:text-base text-[#5B6B72]">
+          <p className="text-sm sm:text-base text-[#5B6B72] leading-relaxed">
             {copy.contact.subtitle}
           </p>
         </div>
@@ -32,7 +38,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
               <MapPin className="h-4 w-4" aria-hidden="true" />
             </div>
             <h3 className="text-sm font-bold text-[#073B4C]">{copy.contact.address}</h3>
-            <p className="text-sm text-[#5B6B72] leading-relaxed">{settings.address}</p>
+            <p className="text-sm text-[#5B6B72] leading-relaxed">{localized.address}</p>
             <a
               href={settings.google_maps_link}
               target="_blank"
@@ -55,7 +61,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
             >
               {settings.phone}
             </a>
-            <p className="text-xs text-[#5B6B72]">Tap to call directly during working hours.</p>
+            <p className="text-xs text-[#5B6B72]">{copy.contact.phoneHint}</p>
           </div>
 
           <div className="rounded-2xl border border-[#DCE8E3] bg-[#F7FBF9] p-5 space-y-2">
@@ -69,10 +75,10 @@ export function ContactSection({ settings }: ContactSectionProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 min-h-[44px] text-sm font-medium text-[#008C7A] hover:underline"
             >
-              <span>Chat on WhatsApp</span>
+              <span>{copy.contact.whatsappAction}</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
-            <p className="text-xs text-[#5B6B72]">Send document queries or check availability.</p>
+            <p className="text-xs text-[#5B6B72]">{copy.contact.whatsappHint}</p>
           </div>
 
           <div className="rounded-2xl border border-[#DCE8E3] bg-[#F7FBF9] p-5 space-y-2">
@@ -86,7 +92,7 @@ export function ContactSection({ settings }: ContactSectionProps) {
             >
               {settings.email}
             </a>
-            <p className="text-xs text-[#5B6B72]">For document scans & general support.</p>
+            <p className="text-xs text-[#5B6B72]">{copy.contact.emailHint}</p>
           </div>
         </div>
       </div>

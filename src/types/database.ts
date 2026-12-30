@@ -1,3 +1,10 @@
+import type {
+  ServiceTranslatedFields,
+  SiteSettingsTranslatedFields,
+  TargetLocale,
+  TranslationStatusMap,
+} from "@/lib/translate";
+
 export type StatusOverride = "auto" | "force_open" | "force_closed";
 export type StatusOverrideScope =
   | "indefinite"
@@ -38,6 +45,8 @@ export interface Service {
   is_active: boolean;
   is_featured: boolean;
   sort_order: number;
+  translations?: Partial<Record<TargetLocale, ServiceTranslatedFields>>;
+  translation_status?: TranslationStatusMap;
   created_at: string;
   updated_at: string;
 }
@@ -60,6 +69,8 @@ export interface SiteSettings {
   status_updated_at: string | null;
   status_updated_by: string | null;
   closed_reason: string;
+  translations?: Partial<Record<TargetLocale, SiteSettingsTranslatedFields>>;
+  translation_status?: TranslationStatusMap;
   updated_at: string;
 }
 

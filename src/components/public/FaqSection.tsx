@@ -1,8 +1,12 @@
+"use client";
+
 import { HelpCircle } from "lucide-react";
 import { getCopy } from "@/lib/i18n";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 
 export function FaqSection() {
-  const copy = getCopy();
+  const { locale } = useLanguage();
+  const copy = getCopy(locale);
 
   return (
     <section id="faq" className="py-12 sm:py-16 bg-[#F7FBF9] border-t border-[#DCE8E3]">
@@ -20,9 +24,9 @@ export function FaqSection() {
               key={item.q}
               className="group rounded-2xl border border-[#DCE8E3] bg-white p-5 open:border-[#008C7A]/50 transition-colors"
             >
-              <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-semibold text-[#073B4C] text-sm sm:text-base focus:outline-none">
+              <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-semibold text-[#073B4C] text-sm sm:text-base leading-relaxed focus:outline-none">
                 <span>{item.q}</span>
-                <span className="text-[#008C7A] text-lg leading-none group-open:rotate-45 transition-transform">
+                <span className="text-[#008C7A] text-lg leading-none group-open:rotate-45 transition-transform shrink-0">
                   +
                 </span>
               </summary>

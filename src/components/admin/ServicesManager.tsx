@@ -13,6 +13,7 @@ import {
 import { formatINR } from "@/lib/kendra-status";
 import {
   deleteServiceAction,
+  retryServiceTranslationAction,
   toggleServiceFieldAction,
   updateServiceOrderAction,
 } from "@/app/admin/actions";
@@ -120,6 +121,18 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
     }
   };
 
+  const handleRetryTranslation = async (service: Service) => {
+    setBusyId(service.id);
+    const res = await retryServiceTranslationAction(service.id);
+    setBusyId(null);
+    if (res.error) {
+      showToast(res.error, "error");
+    } else {
+      showToast("Odia & Hindi translations updated!", "success");
+      router.refresh();
+    }
+  };
+
   return (
     <div className="space-y-5 sm:space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -197,6 +210,18 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
                     <p className="text-xs text-[#5B6B72] mt-0.5">
                       {service.processing_time} • {service.required_documents.length} docs
                     </p>
+                    {(service.translation_status?.or === "failed" ||
+                      service.translation_status?.hi === "failed" ||
+                      service.translation_status?.or === "pending") && (
+                      <button
+                        type="button"
+                        disabled={busyId === service.id}
+                        onClick={() => handleRetryTranslation(service)}
+                        className="mt-1 inline-flex items-center rounded-full bg-[#FFF1E6] border border-[#F58220]/40 px-2 py-0.5 text-[10px] font-semibold text-[#9A3412] hover:bg-[#F58220]/20"
+                      >
+                        Retry OR/HI Translation
+                      </button>
+                    )}
                   </div>
                   <span className="text-base font-bold text-[#073B4C] shrink-0">
                     {formatINR(service.price)}
@@ -298,7 +323,26 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
                     </td>
                     <td className="py-3 px-4">
                       <p className="font-semibold text-[#073B4C]">{service.name}</p>
-                      <p className="text-xs text-[#5B6B72]">{service.processing_time}</p>
+                      <div className="flex items-center gap-2 mt-0.5">
+                        <p className="text-xs text-[#5B6B72]">{service.processing_time}</p>
+                        {service.translation_status?.or === "done" &&
+                        service.translation_status?.hi === "done" ? (
+                          <span className="rounded-full bg-[#EAF7EE] border border-[#35B558]/40 px-2 py-0.5 text-[10px] font-semibold text-[#14532D]">
+                            OR/HI Ready
+                          </span>
+                        ) : (service.translation_status?.or === "failed" ||
+                            service.translation_status?.hi === "failed" ||
+                            service.translation_status?.or === "pending") ? (
+                          <button
+                            type="button"
+                            disabled={busyId === service.id}
+                            onClick={() => handleRetryTranslation(service)}
+                            className="rounded-full bg-[#FFF1E6] border border-[#F58220]/40 px-2 py-0.5 text-[10px] font-semibold text-[#9A3412] hover:bg-[#F58220]/20"
+                          >
+                            Retry OR/HI
+                          </button>
+                        ) : null}
+                      </div>
                     </td>
                     <td className="py-3 px-4">
                       <span className="inline-block rounded-full bg-[#E8F5F1] px-2.5 py-0.5 text-xs font-medium text-[#073B4C]">
