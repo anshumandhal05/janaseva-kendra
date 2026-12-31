@@ -4,14 +4,14 @@ export function BackgroundHumanAnimation() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none select-none absolute inset-0 overflow-hidden z-0 flex items-end justify-end"
+      className="pointer-events-none select-none absolute inset-y-0 right-0 left-0 lg:left-[38%] xl:left-[34%] overflow-hidden z-0 flex items-end justify-end"
     >
       <svg
-        viewBox="0 0 1100 480"
+        viewBox="270 60 690 400"
         width="100%"
         height="100%"
-        preserveAspectRatio="xMidYMax slice"
-        className="w-full h-full opacity-75 sm:opacity-85"
+        preserveAspectRatio="xMidYMax meet"
+        className="w-full h-full opacity-50 sm:opacity-65 lg:opacity-80"
       >
         {/* Minimal soft leaf/tree-inspired background shapes */}
         <path

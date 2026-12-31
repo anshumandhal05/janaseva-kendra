@@ -48,12 +48,12 @@ export function HeroSection({
       {/* Soft gradient scrim for strong text contrast on the left while keeping the right/center animation clear */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white/85 via-[#F7FBF9]/55 to-[#F7FBF9]/80 lg:bg-gradient-to-r lg:from-white/95 lg:via-white/60 lg:to-transparent"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white/94 via-[#F7FBF9]/82 to-[#F7FBF9]/55 lg:bg-gradient-to-r lg:from-white/96 lg:via-white/88 lg:via-45% lg:to-transparent"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-32">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-36 xl:pb-32">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-start">
+          <div className="lg:col-span-6 xl:col-span-7 space-y-5 sm:space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full bg-[#E8F5F1]/95 border border-[#008C7A]/25 px-3 py-1 text-xs font-semibold text-[#073B4C] max-w-full">
               <Sparkles className="h-3.5 w-3.5 text-[#008C7A] shrink-0" aria-hidden="true" />
               <span className="truncate">{copy.hero.badgePrefix}</span>
@@ -127,7 +127,7 @@ export function HeroSection({
             </p>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6 xl:col-span-5">
             <div className="rounded-2xl border border-[#DCE8E3] bg-white/92 backdrop-blur-xs p-5 sm:p-7 space-y-4 sm:space-y-5 shadow-sm">
               <div className="flex flex-col min-[380px]:flex-row min-[380px]:items-start justify-between gap-3">
                 <div className="min-w-0">

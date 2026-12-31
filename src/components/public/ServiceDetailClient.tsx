@@ -50,7 +50,7 @@ export function ServiceDetailClient({
           serviceName={loc.name}
           iconName={service.icon}
           priority
-          className="max-h-[380px]"
+          className="!aspect-[16/9] max-h-[200px] sm:max-h-[260px]"
         />
 
         <div className="p-5 sm:p-8 space-y-6 sm:space-y-7">

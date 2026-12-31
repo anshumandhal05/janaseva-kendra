@@ -75,13 +75,13 @@ export function ServiceCard({
           {localizedService.price_note || "\u00A0"}
         </p>
 
-        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 pt-1">
+        <div className="grid grid-cols-1 min-[340px]:grid-cols-2 gap-2 pt-1">
           <button
             type="button"
             onClick={() => onViewDocuments(rawService)}
-            className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#008C7A] bg-[#E8F5F1]/60 px-3 min-h-[44px] text-xs sm:text-sm font-semibold text-[#073B4C] hover:bg-[#073B4C] hover:text-white hover:border-[#073B4C] transition-colors focus:outline-none focus:ring-2 focus:ring-[#008C7A] text-center leading-tight"
+            className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#008C7A] bg-[#E8F5F1]/60 px-2.5 min-h-[44px] text-xs sm:text-sm font-semibold text-[#073B4C] hover:bg-[#073B4C] hover:text-white hover:border-[#073B4C] transition-colors focus:outline-none focus:ring-2 focus:ring-[#008C7A] text-center whitespace-nowrap"
           >
-            <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <FileText className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" aria-hidden="true" />
             <span>
               {labels.viewDocuments} ({localizedService.required_documents.length})
             </span>
@@ -89,9 +89,9 @@ export function ServiceCard({
           <button
             type="button"
             onClick={() => onEnquire(rawService)}
-            className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#F7FBF9] hover:bg-[#008C7A] hover:text-white border border-[#DCE8E3] px-3 min-h-[44px] text-xs sm:text-sm font-semibold text-[#073B4C] transition-colors focus:outline-none focus:ring-2 focus:ring-[#008C7A] text-center leading-tight"
+            className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#F7FBF9] hover:bg-[#008C7A] hover:text-white border border-[#DCE8E3] px-2.5 min-h-[44px] text-xs sm:text-sm font-semibold text-[#073B4C] transition-colors focus:outline-none focus:ring-2 focus:ring-[#008C7A] text-center whitespace-nowrap"
           >
-            <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <MessageCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" aria-hidden="true" />
             <span>{labels.enquire}</span>
           </button>
         </div>

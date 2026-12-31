@@ -48,7 +48,7 @@ export function ServiceDetailModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="service-modal-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#073B4C]/60 backdrop-blur-xs p-0 sm:p-4"
+      className="fixed inset-0 z-[55] flex items-end sm:items-center justify-center bg-[#073B4C]/60 backdrop-blur-xs p-0 sm:p-4"
       onClick={onClose}
     >
       <div
@@ -77,7 +77,7 @@ export function ServiceDetailModal({
           </button>
         </div>
 
-        <div className="p-4 sm:p-6 space-y-5 overflow-y-auto flex-1">
+        <div className="p-4 sm:p-6 space-y-4 sm:space-y-5 overflow-y-auto flex-1">
           <div className="rounded-xl overflow-hidden border border-[#DCE8E3]">
             <ServiceImage
               imageUrl={service.image_url}
@@ -85,6 +85,7 @@ export function ServiceDetailModal({
               serviceName={loc.name}
               iconName={service.icon}
               priority
+              className="!aspect-[16/9] max-h-[185px] sm:max-h-[225px]"
             />
           </div>
 
@@ -150,7 +151,7 @@ export function ServiceDetailModal({
           )}
         </div>
 
-        <div className="bg-white border-t border-[#DCE8E3] px-4 sm:px-6 py-3 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5 shrink-0">
+        <div className="bg-white border-t border-[#DCE8E3] px-4 sm:px-6 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5 shrink-0">
           <Link
             href={`/services/${service.slug}`}
             className="inline-flex items-center justify-center sm:justify-start gap-1.5 min-h-[44px] text-sm font-semibold text-[#0B4F6C] hover:text-[#073B4C]"
