@@ -180,7 +180,20 @@ Defined in `src/app/globals.css` (`:root` and `@theme inline`):
 
 ---
 
-## 8. Testing Checklist
+## 8. Google Search Console & Local SEO Setup
+
+1. **Add Property:** Open [Google Search Console](https://search.google.com/search-console) and add `https://anshumancommunication.vercel.app` as a **URL prefix** property.
+2. **Verify Ownership (HTML tag):**
+   - Copy the verification `content` code from Google Search Console.
+   - Add `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=<your-verification-code>` in **Vercel → Project Settings → Environment Variables** (Production) and redeploy.
+   - Click **Verify** in Search Console.
+3. **Submit Sitemap:** In Search Console → **Sitemaps**, submit `https://anshumancommunication.vercel.app/sitemap.xml`.
+4. **Request Indexing:** Use **URL Inspection** on `https://anshumancommunication.vercel.app/` and click **Request Indexing**.
+5. **Custom Domain:** When connecting a custom domain later, update `NEXT_PUBLIC_SITE_URL` in Vercel Environment Variables and redeploy so canonical URLs, `robots.txt`, `sitemap.xml`, and JSON-LD update automatically.
+
+---
+
+## 9. Testing Checklist
 
 - [ ] **Fresh Login & Logout Choice:** Sign in at `/admin/login` and verify the status modal appears once (and does not reappear on refresh). Click **Sign Out** and verify **Return to regular timing**, **Force close**, and **Cancel** work as expected.
 - [ ] **Break Time:** Enable a break for today's weekday in **Admin → Settings & Timings** (verify invalid break times show validation errors). Confirm the public weekly hours list shows the break and during break hours the header/timing card show **On Break**.

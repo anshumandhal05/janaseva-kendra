@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Check, Clock, FileText, MessageCircle } from "lucide-react";
 import { formatINR } from "@/lib/kendra-status";
 import { ServiceImage } from "@/components/ui/ServiceImage";
@@ -26,17 +27,24 @@ export function ServiceCard({
   onViewDocuments,
   onEnquire,
 }: ServiceCardProps) {
+  const detailHref = `/services/${rawService.slug}`;
+  const descriptiveAlt =
+    localizedService.image_alt?.trim() ||
+    `${localizedService.name} service at Anshuman Communication Janaseva Kendra, Jajpur Road`;
+
   return (
     <article className="group h-full flex flex-col rounded-2xl border border-[#DCE8E3] bg-white overflow-hidden shadow-xs hover:shadow-md hover:border-[#008C7A]/50 transition-all">
       {/* Consistent 16:10 Image or Branded Placeholder */}
       <div className="relative w-full shrink-0">
-        <ServiceImage
-          imageUrl={rawService.image_url}
-          imageAlt={localizedService.image_alt}
-          serviceName={localizedService.name}
-          iconName={rawService.icon}
-        />
-        <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5 flex-wrap justify-end max-w-[calc(100%-1.5rem)]">
+        <Link href={detailHref} className="block focus:outline-none">
+          <ServiceImage
+            imageUrl={rawService.image_url}
+            imageAlt={descriptiveAlt}
+            serviceName={localizedService.name}
+            iconName={rawService.icon}
+          />
+        </Link>
+        <div className="pointer-events-none absolute top-3 right-3 z-10 flex items-center gap-1.5 flex-wrap justify-end max-w-[calc(100%-1.5rem)]">
           {rawService.is_featured && (
             <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF1E6]/95 border border-[#F58220]/40 px-2.5 py-0.5 text-[11px] font-semibold text-[#9A3412] shadow-xs whitespace-nowrap">
               <Check className="h-3 w-3 text-[#F58220] shrink-0" aria-hidden="true" />
@@ -49,10 +57,15 @@ export function ServiceCard({
         </div>
       </div>
 
-      {/* Uniform Body: Reserved Title + Description */}
+      {/* Uniform Body: Descriptive Link Title + Description */}
       <div className="p-4 sm:p-5 flex-1 flex flex-col">
         <h3 className="text-base sm:text-lg font-bold text-[#073B4C] leading-snug line-clamp-2 min-h-[2.75rem] sm:min-h-[3.25rem]">
-          {localizedService.name}
+          <Link
+            href={detailHref}
+            className="hover:text-[#008C7A] transition-colors focus:outline-none focus:underline"
+          >
+            {localizedService.name}
+          </Link>
         </h3>
         <p className="text-sm text-[#5B6B72] mt-2 leading-relaxed line-clamp-3 min-h-[4.125rem]">
           {localizedService.short_description}
